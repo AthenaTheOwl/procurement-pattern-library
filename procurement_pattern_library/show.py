@@ -12,12 +12,11 @@ offline.
 from __future__ import annotations
 
 import io
-from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 from .loader import Corpus, load_corpus
-from .score import ScoreWeights
+from .score import ScoreWeights, score_pattern
 
 
 @dataclass(frozen=True)
@@ -50,42 +49,16 @@ def summarize(corpus: Corpus, weights: ScoreWeights | None = None) -> list[Patte
 
     rows: list[PatternRow] = []
     for pid in sorted(by_pattern):
-        outcomes: Counter[str] = Counter()
-        for c in by_pattern[pid]:
-            raw = c.front_matter.get("outcome")
-            if raw is None or raw == "":
-                outcomes["still-pending"] += 1
-            else:
-                outcomes[str(raw)] += 1
-
-        scored = (
-            outcomes["transferred-cleanly"]
-            + outcomes["transferred-with-friction"]
-            + outcomes["did-not-transfer"]
-        )
-        if scored == 0:
-            ti = None
-            si = None
-        else:
-            ti = round(
-                (
-                    outcomes["transferred-cleanly"] * 1.0
-                    + outcomes["transferred-with-friction"] * weights.friction_weight
-                )
-                / scored,
-                4,
-            )
-            si = round(outcomes["transferred-cleanly"] / scored, 4)
-
+        score = score_pattern(pid, by_pattern[pid], weights)
         rows.append(
             PatternRow(
                 pattern_id=pid,
                 name=_name_for(corpus, pid),
-                case_count=sum(outcomes.values()),
-                scored_count=scored,
-                transfer_index=ti,
-                strict_index=si,
-                outcomes={k: outcomes[k] for k in sorted(outcomes) if outcomes[k] > 0},
+                case_count=score.case_count,
+                scored_count=score.scored_count,
+                transfer_index=score.transfer_index,
+                strict_index=score.strict_index,
+                outcomes=score.outcomes,
             )
         )
 
@@ -122,14 +95,14 @@ def render(corpus: Corpus, weights: ScoreWeights | None = None) -> str:
 
     name_w = max(len("pattern"), *(len(r.name) for r in rows))
     header = (
-        f"  {'#':>2}  {'pattern'.ljust(name_w)}  {'cases':>5}  "
+        f"  {'#':>2}  {'pattern'.ljust(name_w)}  {'scored/total':>12}  "
         f"{'transfer':>8}  {'strict':>6}"
     )
     buf.write(header + "\n")
     buf.write("  " + "-" * (len(header) - 2) + "\n")
     for i, r in enumerate(rows, 1):
         buf.write(
-            f"  {i:>2}  {r.name.ljust(name_w)}  {r.case_count:>5}  "
+            f"  {i:>2}  {r.name.ljust(name_w)}  {f'{r.scored_count}/{r.case_count}':>12}  "
             f"{_fmt(r.transfer_index):>8}  {_fmt(r.strict_index):>6}\n"
         )
 
@@ -156,7 +129,7 @@ def _headline(rows: list[PatternRow]) -> str:
     )
     parts = [
         f"headline: `{top.pattern_id}` leads at transfer index "
-        f"{top.transfer_index:.2f} over {top.case_count} case(s)."
+        f"{top.transfer_index:.2f} ({top.scored_count} of {top.case_count} applications scored)."
     ]
     if gap >= 0.1:
         parts.append(

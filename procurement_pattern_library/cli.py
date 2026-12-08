@@ -83,7 +83,7 @@ def cmd_show(args: argparse.Namespace) -> int:
     try:
         weights = ScoreWeights(friction_weight=args.friction_weight)
         text = show(args.root, weights=weights)
-    except LoaderError as e:
+    except (LoaderError, ScoreError) as e:
         print(f"ERROR: show: {e}", file=sys.stderr)
         return 2
     sys.stdout.write(text)

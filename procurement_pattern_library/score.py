@@ -24,6 +24,10 @@ class ScoreError(ValueError):
 class ScoreWeights:
     friction_weight: float = 0.5
 
+    def __post_init__(self) -> None:
+        if not 0 <= self.friction_weight <= 1:
+            raise ScoreError("friction weight must be between 0 and 1 inclusive")
+
 
 @dataclass(frozen=True)
 class PatternScore:
@@ -32,6 +36,12 @@ class PatternScore:
     transfer_index: float | None
     strict_index: float | None
     outcomes: dict[str, int]
+
+    @property
+    def scored_count(self) -> int:
+        return sum(self.outcomes.get(key, 0) for key in (
+            "transferred-cleanly", "transferred-with-friction", "did-not-transfer",
+        ))
 
 
 @dataclass(frozen=True)
@@ -79,7 +89,7 @@ def _opened_in_quarter(c: Case, start: date, end: date) -> bool:
     return start <= d <= end
 
 
-def _score_one(
+def score_pattern(
     pattern_id: str,
     cases: Iterable[Case],
     weights: ScoreWeights,
@@ -141,7 +151,7 @@ def score_quarter(
         patterns_in_q.setdefault(p.id, [])
 
     scores = [
-        _score_one(pid, patterns_in_q[pid], weights)
+        score_pattern(pid, patterns_in_q[pid], weights)
         for pid in sorted(patterns_in_q)
     ]
     # sort: highest transfer_index first, then highest case_count, then id

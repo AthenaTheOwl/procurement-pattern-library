@@ -32,12 +32,12 @@ def render_report(result: RunResult) -> str:
     lines.append("")
     lines.append("## Per-pattern transfer index")
     lines.append("")
-    lines.append("| Pattern | Cases | Transfer index | Strict index |")
+    lines.append("| Pattern | Scored / total | Transfer index | Strict index |")
     lines.append("|---|---:|---:|---:|")
     for s in result.scores:
         ti = "—" if s.transfer_index is None else f"{s.transfer_index:.2f}"
         si = "—" if s.strict_index is None else f"{s.strict_index:.2f}"
-        lines.append(f"| {s.pattern_id} | {s.case_count} | {ti} | {si} |")
+        lines.append(f"| {s.pattern_id} | {s.scored_count} / {s.case_count} | {ti} | {si} |")
 
     no_signal = [s.pattern_id for s in result.scores if s.transfer_index is None]
     if no_signal:

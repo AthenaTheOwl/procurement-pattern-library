@@ -79,7 +79,7 @@ if scored_rows:
     )
     msg = (
         f"`{top.pattern_id}` leads at transfer index "
-        f"{top.transfer_index:.2f} over {top.case_count} case(s)."
+        f"{top.transfer_index:.2f} ({top.scored_count} of {top.case_count} applications scored)."
     )
     if gap >= 0.1:
         msg += (
@@ -97,6 +97,7 @@ df = pd.DataFrame(
             "pattern": r.name,
             "id": r.pattern_id,
             "cases": r.case_count,
+            "scored": r.scored_count,
             "transfer index": r.transfer_index,
             "strict index": r.strict_index,
         }

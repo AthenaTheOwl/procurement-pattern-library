@@ -82,3 +82,15 @@ def test_headline_omits_friction_gap_when_all_clean(tmp_path: Path):
     out = show(_one_pattern_corpus(tmp_path, ["transferred-cleanly",
                                               "transferred-cleanly"]))
     assert "friction worth a refactor look" not in out
+
+
+def test_pending_cases_are_visible_and_excluded_from_score(tmp_path: Path):
+    from procurement_pattern_library.retro import render as render_retro
+    from procurement_pattern_library.report import render_report
+    from procurement_pattern_library.score import score_quarter
+
+    root = _one_pattern_corpus(tmp_path, ["transferred-cleanly", "still-pending"])
+    assert "1.00 (1 of 2 applications scored)" in show(root)
+    result = score_quarter(load_corpus(root), "2026-Q2")
+    for rendered in (render_retro(result), render_report(result)):
+        assert "| alpha | 1 / 2 | 1.00 | 1.00 |" in rendered

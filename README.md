@@ -22,15 +22,15 @@ python -m procurement_pattern_library show
 procurement pattern library - transfer signal across the corpus
 ==============================================================
 
-3 pattern(s), 6 application case(s) (5 scored, 1 pending).
+3 pattern(s), 5 application case(s) (5 scored, 0 pending).
 
-   #  pattern                                          cases  transfer  strict
-  ----------------------------------------------------------------------------
-   1  Escalation clause for asymmetric exceptions          2      1.00    1.00
-   2  Capacity reservation against contention windows      2      0.75    0.50
-   3  Dual-source the critical path                        2      0.75    0.50
+   #  pattern                                          scored/total  transfer  strict
+  -----------------------------------------------------------------------------------
+   1  Escalation clause for asymmetric exceptions               1/1      1.00    1.00
+   2  Capacity reservation against contention windows           2/2      0.75    0.50
+   3  Dual-source the critical path                             2/2      0.75    0.50
 
-headline: `escalation-clause` leads at transfer index 1.00 over 2 case(s).
+headline: `escalation-clause` leads at transfer index 1.00 (1 of 1 applications scored).
 ```
 
 `transfer` counts a friction transfer as half a clean one; `strict` counts it as zero. The gap between the two columns is where a pattern claimed it transferred but charged an integration tax to do it.
