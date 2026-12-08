@@ -53,3 +53,9 @@ window. Reserving a token budget against the upcoming release
 at the off-window rate is cheaper than bidding into spot at
 the release. The mechanism-design lesson — size the
 reservation close to the actual need — applies identically.
+
+## A framework ceiling and a confirmed order
+
+On November 3, Exascale ordered 16 servers under the first of two frameworks. Together they allowed up to 128. The frameworks set a unit price through March 31, 2027. The buyer committed to a quantity only when it issued an order and Compal confirmed it in writing. The second framework had no order against it at the filing date. A buyer comparing fallback suppliers should put 16 in the commitment column and ask what protects a delivery slot for the other 112. [Exascale Form 8-K, Item 1.01](https://www.sec.gov/Archives/edgar/data/2109869/000182912626012120/exascalelabs_8k.htm)
+
+The same question applies to an evaluation budget. Strands’ November 30 CLI release lets an operator constrain a candidate relative to the baseline. A spending ceiling protects the budget. Reserving compute for a release window also requires a provider commitment to make it available then. These public examples illustrate how to read the terms. The transfer score still comes from the dated application cases. [Strands CLI 0.6.1](https://github.com/strands-agents/harness-sdk/releases/tag/harness-cli/v0.6.1)

@@ -126,6 +126,8 @@ if pat is not None:
     statement = pat.front_matter.get("canonical_statement")
     if statement:
         st.markdown(f"**canonical statement.** {statement}")
+    with st.expander("Read the pattern and its evidence"):
+        st.markdown(pat.body)
 
 cases = [c for c in corpus.cases if c.pattern_id == choice]
 if cases:

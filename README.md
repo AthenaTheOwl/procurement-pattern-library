@@ -10,6 +10,8 @@ The two-way reading is the point. Designing a new system: which day-job patterns
 
 v0.1 ships three seed patterns and five application cases, all of them scored. The corpus is small on purpose. The "rising did-not-transfer" signal needs roughly fifteen patterns before it means anything; until then the scorer is honest about working off a thin panel.
 
+The [December capacity-reservation note](patterns/capacity-reservation.md#a-framework-ceiling-and-a-confirmed-order) checks a procurement framework against its actual order. Sixteen servers were committed under a 128-server ceiling. The same distinction matters when setting an evaluation budget for a scarce compute window.
+
 ## Try it
 
 The quickest look at the corpus. Reads the committed files, ranks patterns by transfer signal, offline:
