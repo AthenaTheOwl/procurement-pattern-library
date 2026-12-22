@@ -1,4 +1,4 @@
-# System map — procurement-pattern-library
+# System map: procurement-pattern-library
 
 This file is the canonical system map and lives at the repo root so the
 factory contract gate finds it without walking subdirectories. The
@@ -72,7 +72,7 @@ not an application.
    quarter, and computes a per-pattern transfer index. The output is a
    `RunResult` dataclass.
 4. The ledger writer (`ledger.py`) persists a `RunResult` to two
-   surfaces — a Markdown row under `ledger/runs/<run-id>.md` for human
+   surfaces: a Markdown row under `ledger/runs/<run-id>.md` for human
    readers and a JSON row under `data/ledger/<run-id>.jsonl` for the
    downstream agent.
 5. The retro / report renderer (`retro.py`, `report.py`) reads a

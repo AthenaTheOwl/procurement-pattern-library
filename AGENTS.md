@@ -1,4 +1,4 @@
-# AGENTS.md — procurement-pattern-library
+# AGENTS.md: procurement-pattern-library
 
 Operating contract for AI agents working in this repo. Conventions
 match the AthenaTheOwl portfolio so an agent already trained on
@@ -43,9 +43,9 @@ Planned local gates before pushing:
 - `pytest`
 - `voice_lint.py` on `patterns/**/*.md` and `retros/*.md`
 - `spec_check.py` against `specs/`
-- `validate_patterns.py` — every pattern file is well-typed; every
+- `validate_patterns.py`: every pattern file is well-typed; every
   application case parses and points at a real upstream artifact
-- `validate_outcomes.py` — every case older than ninety days has a
+- `validate_outcomes.py`: every case older than ninety days has a
   measured outcome (not empty or `still-pending`)
 
 ## Out of scope

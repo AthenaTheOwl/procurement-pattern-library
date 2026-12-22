@@ -1,4 +1,4 @@
-# Product brief — procurement-pattern-library
+# Product brief: procurement-pattern-library
 
 This file is the canonical product brief and lives at the repo root so
 the factory contract gate finds it without walking subdirectories. The
@@ -13,7 +13,7 @@ supply-chain, and mechanism-design world, each paired with a growing
 list of application cases drawn from AI-build work. The library is
 checked-in Markdown. A small Python CLI keeps the typing honest, scores
 the corpus into a per-pattern transfer index every quarter, and writes
-the score out to two ledger surfaces — a human-readable Markdown row
+the score out to two ledger surfaces: a human-readable Markdown row
 under `ledger/runs/` and a machine-readable JSONL row under
 `data/ledger/`.
 

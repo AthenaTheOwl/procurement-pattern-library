@@ -1,4 +1,4 @@
-# Product brief — procurement-pattern-library
+# Product brief: procurement-pattern-library
 
 A short statement of what this repo is for, who it is for, and what
 "done" looks like at each horizon. The brief is the contract a

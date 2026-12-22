@@ -1,4 +1,4 @@
-# STATUS — procurement-pattern-library
+# STATUS: procurement-pattern-library
 
 Snapshot of where the library and its tooling stand at the end of
 the v0.1 control-plane PR. Section headings below are load-bearing:

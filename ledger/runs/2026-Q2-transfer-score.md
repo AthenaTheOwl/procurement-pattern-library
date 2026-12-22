@@ -29,7 +29,7 @@ scores:
     still-pending: 1
 ---
 
-# Scoring run — 2026-Q2
+# Scoring run: 2026-Q2
 
 Per-pattern transfer index for 2026-Q2, computed from 5 case(s)
 across 3 pattern(s) in the corpus. Friction weight in use: 0.5.
@@ -38,12 +38,12 @@ across 3 pattern(s) in the corpus. Friction weight in use: 0.5.
 |---|---:|---:|---:|
 | capacity-reservation | 2 | 0.75 | 0.50 |
 | dual-source | 2 | 0.75 | 0.50 |
-| escalation-clause | 1 | — | — |
+| escalation-clause | 1 | n/a | n/a |
 
 ## Reading
 
 Two patterns landed at the same transfer index (0.75) and the
-same strict index (0.5) — one clean transfer and one with
+same strict index (0.5): one clean transfer and one with
 friction each, for `capacity-reservation` and `dual-source`. The
 gap between transfer index and strict index for both is the
 friction weight in action: half-credit on the friction case

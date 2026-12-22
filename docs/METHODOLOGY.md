@@ -1,4 +1,4 @@
-# Methodology — pattern scoring and calibration
+# Methodology: pattern scoring and calibration
 
 What the `score` subcommand computes, why it is computed that way, and
 what its limits are. This is the doc to update when the scoring
@@ -64,7 +64,7 @@ strict_index = count(c.outcome == 'transferred-cleanly')
 
 Both are written to the ledger row so a reader can compare. A large
 gap between `transfer_index` and `strict_index` flags a pattern that
-"sort of works" — many cases ended in friction rather than clean
+"sort of works", where many cases ended in friction rather than clean
 transfer. That is a signal to refine the pattern statement or to
 consider a sibling pattern.
 
@@ -142,7 +142,7 @@ silently drift away from the implementation.
   "Ninety-day outcome rule" section above.
 - **Quarterly scoring run.** On every quarterly run, re-read this doc
   before publishing the retro. If anything in the methodology diverges
-  from what the new ledger row records, the doc is stale — fix the
+  from what the new ledger row records, the doc is stale. Fix the
   doc, not the row.
 - **Corpus crosses fifteen patterns.** At that threshold the retro's
   "rising did-not-transfer" signal becomes meaningful. Add a section

@@ -1,4 +1,4 @@
-# Acceptance — 0002 Control plane
+# Acceptance: 0002 Control plane
 
 "Spec 0002 done" means the following hold simultaneously.
 
