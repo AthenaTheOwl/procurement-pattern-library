@@ -1,4 +1,4 @@
-# Tasks — 0002 Control plane
+# Tasks: 0002 Control plane
 
 Checkbox tasks for the v0.1 PR. All boxes are checked at the
 time of this commit; the file stays in the repo as the audit

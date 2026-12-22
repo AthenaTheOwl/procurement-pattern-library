@@ -1,9 +1,9 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Checkbox tasks ordered for the first two to three PRs after the
 scaffold.
 
-## PR 1 — Schemas and three seed patterns
+## PR 1: Schemas and three seed patterns
 
 - [ ] Write `schemas/pattern.schema.json` per R-PPL-001
 - [ ] Write `schemas/case.schema.json` per R-PPL-004
@@ -16,7 +16,7 @@ scaffold.
 - [ ] Add `scripts/validate_schemas.py` skeleton
 - [ ] Add `scripts/validate_patterns.py` skeleton
 
-## PR 2 — Outcome validator and voice gate
+## PR 2: Outcome validator and voice gate
 
 - [ ] Add `scripts/validate_outcomes.py` enforcing the ninety-day
       outcome rule
@@ -26,7 +26,7 @@ scaffold.
 - [ ] Wire CLI entry: `python -m procurement_pattern_library
       validate`
 
-## PR 3 — Retro renderer and DEC ledger
+## PR 3: Retro renderer and DEC ledger
 
 - [ ] Implement `src/procurement_pattern_library/retro.py`
 - [ ] Add `templates/retro.md.j2`

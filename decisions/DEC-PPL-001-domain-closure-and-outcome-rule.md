@@ -8,7 +8,7 @@ supersedes: []
 superseded_by: []
 ---
 
-# DEC-PPL-001 — Domain closure and outcome rule
+# DEC-PPL-001: Domain closure and outcome rule
 
 ## Context
 
@@ -56,7 +56,7 @@ the enum is a schema change, so the bar is intentionally high.
 The window is a calibration of two costs.
 
 - Too short, and the validator fails on cases whose outcome is
-  genuinely not yet observable — most ai-build cases need at
+  genuinely not yet observable. Most ai-build cases need at
   least a release cycle to land.
 - Too long, and the library accumulates ambiguous rows that
   the scorer cannot use, draining the retro of signal.

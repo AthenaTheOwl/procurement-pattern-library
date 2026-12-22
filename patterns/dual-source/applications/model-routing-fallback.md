@@ -20,8 +20,8 @@ The transfer was not clean. The friction came from prompt
 divergence: the primary and secondary models accepted the same
 prompt but produced systematically different output shapes,
 which forced a downstream normalization layer. The pattern
-applied — the redundancy paid off in the next regional outage
-two months later — but the integration cost was higher than
+applied: the redundancy paid off in the next regional outage
+two months later, but the integration cost was higher than
 the bauxite case predicted, because the procurement primitive
 assumed fungibility that did not fully hold across models.
 

@@ -1,4 +1,4 @@
-# System map — procurement-pattern-library
+# System map: procurement-pattern-library
 
 How the pieces fit together. The map is intentionally small: this
 repo is a typed corpus and a thin CLI, not an application.

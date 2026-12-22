@@ -1,4 +1,4 @@
-# Requirements — 0002 Design
+# Requirements: 0002 Design
 
 Spec 0002 records what the v0.1 control-plane PR added on top of
 the 0001 scaffold. The R-PPL-* numbering continues from 0001.

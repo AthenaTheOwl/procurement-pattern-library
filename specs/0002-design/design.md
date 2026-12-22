@@ -1,4 +1,4 @@
-# Design — 0002 Control plane
+# Design: 0002 Control plane
 
 The 0001 spec declared the data shapes. 0002 lands the runtime:
 loader, validator, scorer, retro, CLI, packaging, and the first
@@ -27,11 +27,11 @@ directly. `hatchling` is configured to package exactly
 
 The loader has two public functions:
 
-- `load_corpus(root: Path) -> Corpus` — walks `root/patterns/`,
+- `load_corpus(root: Path) -> Corpus`: walks `root/patterns/`,
   returns a `Corpus` carrying a list of `Pattern` and a list of
   `Case`. The corpus does not de-duplicate; the validator handles
   duplicate-id reporting.
-- `parse_front_matter(text: str) -> tuple[dict, str]` — splits a
+- `parse_front_matter(text: str) -> tuple[dict, str]`: splits a
   Markdown file into `(front_matter_dict, body)`. Reused by
   scripts under `scripts/`.
 
@@ -63,10 +63,10 @@ v0.1; switching to `jsonschema` is in the queue.
 The scorer has two public functions:
 
 - `score_quarter(corpus: Corpus, quarter: str, weights:
-  ScoreWeights, today: date) -> RunResult` — returns a
+  ScoreWeights, today: date) -> RunResult` returns a
   `RunResult` carrying per-pattern scores, input counts, and the
   weights used.
-- `write_ledger_row(result: RunResult, out_dir: Path) -> Path` —
+- `write_ledger_row(result: RunResult, out_dir: Path) -> Path`
   writes the ledger row as YAML front-matter plus a short body.
   The filename is derived from `result.run_id`.
 
@@ -102,13 +102,13 @@ single-line error message.
 under `tests/fixtures/` so the suite does not depend on the
 checked-in seed patterns. Each layer is tested in isolation:
 
-- `tests/test_loader.py` — front-matter parsing, body separation,
+- `tests/test_loader.py`: front-matter parsing, body separation,
   pattern-id mismatch rejection.
-- `tests/test_validator.py` — schema enforcement, the ninety-day
+- `tests/test_validator.py`: schema enforcement, the ninety-day
   rule, duplicate-id reporting.
-- `tests/test_score.py` — transfer-index math, friction weight,
+- `tests/test_score.py`: transfer-index math, friction weight,
   strict-index gap, ledger-row determinism.
-- `tests/test_cli.py` — subprocess smoke test of `validate`.
+- `tests/test_cli.py`: subprocess smoke test of `validate`.
 
 ## Ledger row format
 

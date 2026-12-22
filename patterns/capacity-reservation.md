@@ -10,7 +10,7 @@ applications_dir: applications/
 # Capacity reservation against contention windows
 
 A primitive from capacity-constrained markets. Some shared
-resource — warehouse space, manufacturing time, model tokens —
+resource (warehouse space, manufacturing time, model tokens)
 is contention-priced during a known window and underutilized
 outside it. Pre-reserving capacity at the off-window price
 beats bidding into the peak, provided the reservation cost is
@@ -51,8 +51,8 @@ In an AI build, the same shape is an eval-budget reservation:
 LLM-eval token capacity is contention-priced during a release
 window. Reserving a token budget against the upcoming release
 at the off-window rate is cheaper than bidding into spot at
-the release. The mechanism-design lesson — size the
-reservation close to the actual need — applies identically.
+the release. The mechanism-design lesson (size the
+reservation close to the actual need) applies identically.
 
 ## A framework ceiling and a confirmed order
 
